@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya & Utsav — Kolkata & Trivandrum Celebrations</title>
+
+    <!-- WhatsApp & Social OpenGraph Meta Tags -->
+    <meta property="og:site_name" content="Shreya & Utsav">
+    <meta property="og:title" content="Shreya & Utsav — Wedding & Receptions">
+    <meta property="og:description" content="Join us in Kolkata (18th & 20th Jan) and Thiruvananthapuram (6th Feb) as we celebrate our union.">
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-preview.jpg">
+    <meta property="og:image:secure_url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sapphire-deep: #101d2e;
+            --sapphire-mid: #1a2e47;
+            --brass-gold: #c59b49;
+            --brass-light: #e8cfa0;
+            --brass-dark: #967028;
+            --sand-paper: #faf6ef;
+            --card-white: #ffffff;
+            --text-dark: #19222e;
+            --text-muted: #5a6573;
+            --border-sand: #e6dec8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #09111c;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Frame Container */
+        .invite-wrapper {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--sand-paper);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 1. Editorial Hero Banner */
+        .hero-banner {
+            background: linear-gradient(170deg, var(--sapphire-deep) 0%, var(--sapphire-mid) 100%);
+            color: #ffffff;
+            padding: 44px 24px 36px 24px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid var(--brass-gold);
+        }
+
+        .crest-mark {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 14px auto;
+            display: block;
+        }
+
+        .eyebrow-label {
+            font-size: 0.68rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--brass-light);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .couple-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.35rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .couple-title span {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--brass-gold);
+            font-size: 2.5rem;
+        }
+
+        .cities-subtitle {
+            font-size: 0.74rem;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            color: var(--brass-light);
+            margin-bottom: 24px;
+        }
+
+        /* Framed Couple Photo */
+        .portrait-frame {
+            width: 100%;
+            height: 330px;
+            border-radius: 14px;
+            padding: 6px;
+            border: 1.5px solid var(--brass-gold);
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0 auto 22px auto;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9px;
+            display: block;
+        }
+
+        /* Quick-Jump Chapter Pills */
+        .chapter-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .chapter-pill {
+            display: block;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(197, 155, 73, 0.45);
+            border-radius: 8px;
+            padding: 9px 4px;
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-pill:hover {
+            background: var(--brass-gold);
+            color: var(--sapphire-deep);
+        }
+
+        .pill-date {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-city {
+            display: block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brass-light);
+            margin-top: 2px;
+        }
+
+        .chapter-pill:hover .pill-city {
+            color: var(--sapphire-deep);
+        }
+
+        /* 2. Intro Narrative */
+        .story-band {
+            padding: 34px 26px 14px 26px;
+            text-align: center;
+        }
+
+        .story-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+        }
+
+        .brass-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 22px auto 6px auto;
+            width: 160px;
+        }
+
+        .brass-divider::before,
+        .brass-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-sand);
+        }
+
+        .brass-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--brass-gold);
+            transform: rotate(45deg);
+        }
+
+        /* 3. Vertical Itinerary Timeline */
+        .itinerary-section {
+            padding: 24px 20px 40px 20px;
+        }
+
+        .section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-align: center;
+            color: var(--sapphire-deep);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .event-card {
+            background-color: var(--card-white);
+            border: 1px solid var(--border-sand);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 28px rgba(16, 29, 46, 0.06);
+        }
+
+        .event-card:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Event Card Top Strip */
+        .event-header-strip {
+            background-color: var(--sapphire-deep);
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--brass-gold);
+        }
+
+        .chapter-tag {
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--brass-light);
+        }
+
+        .city-tag {
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background-color: rgba(197, 155, 73, 0.2);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+
+        .event-body {
+            padding: 24px 20px 26px 20px;
+            text-align: center;
+        }
+
+        .event-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--sapphire-deep);
+            margin-bottom: 6px;
+        }
+
+        .event-schedule {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--brass-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .venue-title {
+            font-weight: 600;
+            font-size: 0.96rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .venue-address {
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        /* Venue Carousel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            background: rgba(16, 29, 46, 0.6);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: var(--brass-light);
+            transform: scale(1.2);
+        }
+
+        /* Map & Directions Button */
+        .map-wrapper {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-sand);
+            margin-bottom: 16px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .btn-directions {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 18px;
+            border: 1.5px solid var(--sapphire-deep);
+            border-radius: 50px;
+            color: var(--sapphire-deep);
+            text-decoration: none;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .btn-directions:hover {
+            background-color: var(--sapphire-deep);
+            color: var(--brass-light);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--sapphire-deep);
+            color: var(--brass-light);
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border-top: 2px solid var(--brass-gold);
+        }
+    </style>
+</head>
+<body>
+
+<div class="invite-wrapper">
+
+    <!-- 1. Editorial Hero Banner -->
+    <div class="hero-banner">
+        <!-- Minimal Monogram / Compass Crest -->
+        <svg class="crest-mark" viewBox="0 0 60 60" fill="none">
+            <rect x="30" y="4" width="36.7" height="36.7" transform="rotate(45 30 4)" stroke="#c59b49" stroke-width="1.3"/>
+            <circle cx="30" cy="30" r="18" stroke="#e8cfa0" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="30" cy="30" r="3" fill="#c59b49"/>
+        </svg>
+
+        <p class="eyebrow-label">Together With Their Families</p>
+        <h1 class="couple-title">SHREYA <span>&amp;</span> UTSAV</h1>
+        <p class="cities-subtitle">Kolkata • Thiruvananthapuram</p>
+
+        <!-- Framed Couple Portrait -->
+        <div class="portrait-frame">
+            <img src="./images/recp.jpg" alt="Shreya & Utsav">
+        </div>
+
+        <!-- Quick-Jump Navigation Pills -->
+        <div class="chapter-nav">
+            <a href="#event-wedding" class="chapter-pill">
+                <span class="pill-date">18 Jan</span>
+                <span class="pill-city">Wedding • Kol</span>
+            </a>
+            <a href="#event-kol-reception" class="chapter-pill">
+                <span class="pill-date">20 Jan</span>
+                <span class="pill-city">Reception • Kol</span>
+            </a>
+            <a href="#event-tvm-reception" class="chapter-pill">
+                <span class="pill-date">06 Feb</span>
+                <span class="pill-city">Reception • Tvm</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 2. Welcome Note -->
+    <div class="story-band">
+        <p class="story-quote">
+            "One shared heritage, two beloved cities, and a lifetime together ahead. As we tie the knot and celebrate across Kolkata and Thiruvananthapuram, your presence and blessings mean the world to us."
+        </p>
+        <div class="brass-divider">
+            <span class="brass-dot"></span>
+        </div>
+    </div>
+
+    <!-- 3. Three-Event Celebration Itinerary -->
+    <div class="itinerary-section">
+        <h2 class="section-heading">The Celebrations</h2>
+
+        <!-- EVENT 1: KOLKATA WEDDING -->
+        <div class="event-card" id="event-wedding">
+            <div class="event-header-strip">
+                <span class="chapter-tag">Chapter I • Shubho Bibaho</span>
+                <span class="city-tag">Kolkata</span>
+            </div>
+            <div class="event-body">
+                <h3 class="event-name">The Wedding</h3>
+                <p class="event-schedule">Monday, 18th January 2027 • 7:00 PM Onwards</p>
+
+                <p class="venue-title">Regenta Orkos Kolkata</p>
+                <p class="venue-address">
+                    By Royal Orchid Hotels Limited<br>
+                    621, Prantik Pally (Near Gitanjali Stadium), Kasba, Kolkata 700107
+                </p>
+
+                <!-- Venue Carousel -->
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <img src="./images/hotel-pic.jpg" alt="Regenta Orkos 1" class="carousel-slide">
+                        <img src="./images/hotel2.jpg" alt="Regenta Orkos 2" class="carousel-slide">
+                        <img src="./images/banquet.jpg" alt="Regenta Orkos 3" class="carousel-slide">
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <!-- Map & Directions -->
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Regenta%20Orkos%20Kolkata,%20621%20Prantik%20Pally,%20Kasba,%20Kolkata&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Regenta+Orkos+Kolkata,+621+Prantik+Pally,+Kasba,+Kolkata" 
+                   target="_blank" 
+                   class="btn-directions">
+                   Navigate to Regenta Orkos
+                </a>
+            </div>
+        </div>
+
+        <!-- EVENT 2: KOLKATA RECEPTION -->
+        <div class="event-card" id="event-kol-reception">
+            <div class="event-header-strip">
+                <span class="chapter-tag">Chapter II • Preeti Bhoj</span>
+                <span class="city-tag">Kolkata</span>
+            </div>
+            <div class="event-body">
+                <h3 class="event-name">Kolkata Reception</h3>
+                <p class="event-schedule">Wednesday, 20th January 2027 • 7:00 PM Onwards</p>
+
+                <p class="venue-title">Ichhapuran Community Hall</p>
+                <p class="venue-address">
+                    AD-4, 432, Ground Floor, Chakraborty Para Rd, Sector A, East Kolkata Township, (Near Gitanjali Stadium), Kasba, Kolkata 700107, West Bengal
+                </p>
+
+                <!-- Venue Carousel -->
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <img src="./images/icp1.jpg" alt="Ichhapuran Community Hall 1" class="carousel-slide">
+                        <img src="./images/icp5.jpg" alt="Ichhapuran Community Hall 2" class="carousel-slide">
+                        <img src="./images/icp6.jpg" alt="Ichhapuran Community Hall 3" class="carousel-slide">
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <!-- Map & Directions -->
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Ichhapuran%20Community%20Hall,%20Kolkata&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Ichhapuran+Community+Hall,+Kolkata" 
+                   target="_blank" 
+                   class="btn-directions">
+                   Navigate to Ichhapuran Hall
+                </a>
+            </div>
+        </div>
+
+        <!-- EVENT 3: TRIVANDRUM RECEPTION -->
+        <div class="event-card" id="event-tvm-reception">
+            <div class="event-header-strip">
+                <span class="chapter-tag">Chapter III • Afternoon Reception</span>
+                <span class="city-tag">Trivandrum</span>
+            </div>
+            <div class="event-body">
+                <h3 class="event-name">Trivandrum Reception</h3>
+                <p class="event-schedule">Saturday, 6th February 2027 • 11:30 AM Onwards</p>
+
+                <p class="venue-title">Hotel Karthika Park</p>
+                <p class="venue-address">
+                    Near Technopark, Police station, NH - 66 Road, 22/4, Panvel - Kochi - Kanyakumari Hwy, Kazhakkoottam,<br>
+                    Thiruvananthapuram, Kerala 695582
+                </p>
+
+                <!-- Venue Carousel (Add your Karthika Park photos to ./images/) -->
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <img src="./images/kp1.jpg" alt="Hotel Karthika Park 1" class="carousel-slide">
+                        <img src="./images/kp2.jpg" alt="Hotel Karthika Park 2" class="carousel-slide">
+                        <img src="./images/kp3.jpg" alt="Hotel Karthika Park 3" class="carousel-slide">
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <!-- Tight Pin Map for Hotel Karthika Park -->
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Hotel%20Karthika%20Park,%20Kazhakkoottam,%20Thiruvananthapuram&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Karthika+Park,+Kazhakkoottam,+Thiruvananthapuram" 
+                   target="_blank" 
+                   class="btn-directions">
+                   Navigate to Karthika Park
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>With Warmth &amp; Love • Shreya &amp; Utsav</p>
+    </div>
+
+</div>
+
+<script>
+    // Self-contained Carousel Initializer for all 3 Venue Cards
+    document.querySelectorAll('.carousel-container').forEach(carousel => {
+        const track = carousel.querySelector('.carousel-track');
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const dots = carousel.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        let touchStartX = 0;
+
+        function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        carousel.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 40) goToSlide(currentSlide + 1);
+            else if (touchEndX - touchStartX > 40) goToSlide(currentSlide - 1);
+        });
+    });
+</script>
+
+</body>
+</html>
