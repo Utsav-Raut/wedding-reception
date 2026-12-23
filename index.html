@@ -406,6 +406,105 @@
             text-transform: uppercase;
             border-top: 2px solid var(--brass-gold);
         }
+
+        /* RSVP Trigger Button */
+        .btn-rsvp-trigger {
+            display: block;
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--brass-gold) 0%, var(--brass-dark) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(16, 29, 46, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-rsvp-trigger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(197, 155, 73, 0.4);
+        }
+
+        /* Modal Overlay & Box */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 17, 28, 0.72);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--sand-paper);
+            border: 2px solid var(--brass-gold);
+            width: 100%;
+            max-width: 390px;
+            padding: 28px 22px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--sapphire-deep);
+            margin-bottom: 6px;
+        }
+
+        .modal-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0;
+            border: 1px solid var(--border-sand);
+            border-radius: 8px;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-rsvp {
+            flex: 1;
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            background: var(--sapphire-deep);
+            color: var(--brass-light);
+            font-weight: 600;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-sand);
+        }
     </style>
 </head>
 <body>
@@ -445,6 +544,8 @@
                 <span class="pill-city">Reception • Tvm</span>
             </a>
         </div>
+
+        <button class="btn-rsvp-trigger" onclick="openModal()">Confirm Your Attendance (RSVP)</button>
     </div>
 
     <!-- 2. Welcome Note -->
@@ -598,6 +699,8 @@
             </div>
         </div>
 
+        <button class="btn-rsvp-trigger" onclick="openModal()">Confirm Your Attendance (RSVP)</button>
+
     </div>
 
     <!-- Footer -->
@@ -605,6 +708,39 @@
         <p>With Warmth &amp; Love • Shreya &amp; Utsav</p>
     </div>
 
+</div>
+
+<!-- Google Sheets RSVP Modal -->
+<div class="modal-overlay" id="rsvpModal">
+    <div class="modal-box">
+        <h3 class="modal-heading">Confirm Attendance</h3>
+        <p class="modal-sub">We look forward to celebrating with you</p>
+
+        <input type="text" id="guestName" class="modal-input" placeholder="Your Full Name" required>
+
+        <select id="guestLocation" class="modal-input">
+            <option value="Kolkata — Wedding (18th Jan)">Kolkata: Wedding (18th Jan)</option>
+            <option value="Kolkata — Reception (20th Jan)">Kolkata: Reception (20th Jan)</option>
+            <option value="Kolkata — Both Events (18th & 20th Jan)">Kolkata: Both Events (18th & 20th Jan)</option>
+            <option value="Trivandrum — Reception (6th Feb)">Trivandrum: Reception (6th Feb)</option>
+            <option value="Kolkata & Trivandrum (All Events)">Kolkata &amp; Trivandrum (All Events)</option>
+        </select>
+
+        <select id="guestCount" class="modal-input">
+            <option value="1 Guest">Attending: 1 Guest</option>
+            <option value="2 Guests">Attending: 2 Guests</option>
+            <option value="Family (3+ Guests)">Attending: Family (3+ Guests)</option>
+        </select>
+
+        <input type="text" id="guestNotes" class="modal-input" placeholder="Any dietary notes or wishes? (Optional)">
+
+        <p id="rsvpStatus" style="font-size: 0.85rem; margin-top: 8px; display: none;"></p>
+
+        <div class="modal-actions" id="modalActions">
+            <button class="btn-rsvp btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn-rsvp" id="submitRsvpBtn" onclick="submitSheetRSVP()">Confirm</button>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -637,6 +773,73 @@
             else if (touchEndX - touchStartX > 40) goToSlide(currentSlide - 1);
         });
     });
+
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkC0rk2hTjdhLh7U8caUjxrbim-n4DY9Y2gx_iJIeEX01kOE2tsA7W8NqeWd2GjvHhKw/exec";
+
+    function openModal() {
+        document.getElementById('rsvpStatus').style.display = 'none';
+        document.getElementById('modalActions').style.display = 'flex';
+        document.getElementById('rsvpModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('rsvpModal').style.display = 'none';
+    }
+
+    async function submitSheetRSVP() {
+        const nameInput = document.getElementById('guestName');
+        const name = nameInput.value.trim();
+        const location = document.getElementById('guestLocation').value;
+        const count = document.getElementById('guestCount').value;
+        const notes = document.getElementById('guestNotes').value.trim();
+        const statusEl = document.getElementById('rsvpStatus');
+        const submitBtn = document.getElementById('submitRsvpBtn');
+
+        if (!name) {
+            nameInput.style.borderColor = "#c0392b";
+            nameInput.focus();
+            return;
+        }
+        nameInput.style.borderColor = "var(--border-sand)";
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving...";
+
+        const formBody = new URLSearchParams();
+        formBody.append("name", name);
+        formBody.append("count", count);
+        formBody.append("location", location);
+        formBody.append("notes", notes);
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                body: formBody
+            });
+
+            statusEl.style.display = "block";
+            statusEl.style.color = "#1b5e20";
+            statusEl.textContent = `Thank you, ${name}! Your RSVP has been recorded.`;
+            document.getElementById('modalActions').style.display = 'none';
+
+            setTimeout(() => {
+                nameInput.value = "";
+                document.getElementById('guestNotes').value = "";
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Confirm";
+                closeModal();
+            }, 2200);
+
+        } catch (error) {
+            statusEl.style.display = "block";
+            statusEl.style.color = "#c0392b";
+            statusEl.textContent = "Something went wrong. Please try again.";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Confirm";
+        }
+    }                   
+
 </script>
 
 </body>
